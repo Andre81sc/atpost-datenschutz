@@ -19,7 +19,7 @@ Die App speichert keine personenbezogenen Daten auf Servern des Entwicklers. All
 
 ### Lokal auf dem Gerät
 
-Die App speichert lokal die WebDAV-Serveradresse, den Benutzernamen sowie das Passwort. Das Passwort wird verschlüsselt im iOS-Schlüsselbund abgelegt. Zusätzlich kann der Nutzer eine optionale Geräte-PIN zum App-Schutz vergeben; diese wird ausschließlich als Hash gespeichert. Außerdem speichert die App eine Liste der bereits gesehenen Dokumente (Dateiname und Zeitstempel) und einige App-Konfigurationseinstellungen, etwa den Schalter für die Sprachausgabe.
+Die App speichert lokal die WebDAV-Serveradresse, den Benutzernamen sowie das Passwort. Das Passwort wird verschlüsselt im iOS-Schlüsselbund abgelegt. Zusätzlich kann der Nutzer eine optionale Geräte-PIN zum App-Schutz vergeben; diese wird ausschließlich als SHA-256-Hash gespeichert. Der Hash liegt bewusst in den App-eigenen UserDefaults und nicht im Schlüsselbund, damit eine App-Deinstallation den PIN-Schutz vollständig zurücksetzt. Außerdem speichert die App eine Liste der bereits gesehenen Dokumente (Dateiname und Zeitstempel), den Verbindungsstatus sowie weitere App-Konfigurationseinstellungen.
 
 ### Auf dem WebDAV-Server des Nutzers
 
@@ -29,11 +29,9 @@ Dort liegen die vom Arbeitgeber bereitgestellten Tätigkeitsnachweise und Lohnab
 
 Die App fordert nur Berechtigungen an, die für den jeweiligen Funktionsumfang notwendig sind.
 
-**Hintergrundaktualisierung (Background App Refresh):** prüft periodisch, ob neue Tätigkeitsnachweise auf dem WebDAV-Server bereitliegen, und löst gegebenenfalls eine lokale Benachrichtigung aus.
+**Hintergrundaktualisierung (Background App Refresh):** prüft periodisch, ob neue Tätigkeitsnachweise oder Lohnabrechnungen auf dem WebDAV-Server bereitliegen, und löst gegebenenfalls eine lokale Benachrichtigung aus.
 
 **Mitteilungen (Local Notifications):** informieren über neu eingegangene Dokumente.
-
-**Mikrofon / Spracherkennung:** ausschließlich falls die Diktatfunktion genutzt wird; die Verarbeitung erfolgt auf dem Gerät.
 
 Es wird keine Telemetrie, keine Analyse-Software und kein Tracking eingesetzt.
 
