@@ -1,52 +1,149 @@
-# Datenschutzerklärung für A.T. Post
+# Datenschutzerklärung für die App „A.T. Postfach"
 
-Stand: 4. Juni 2026
+Stand: Juli 2026
 
-## 1. Verantwortlicher
+## Kurzfassung
 
-Andre Schmidt  
-Potsdamer Straße 3  
-59192 Bergkamen  
+A.T. Postfach sammelt keine Daten. Der Entwickler der App erhält, speichert und sieht keinerlei Daten von dir. Es gibt kein Tracking, keine Werbung, keine Analyse-Dienste und keine Weitergabe an Dritte. Alle Inhalte liegen ausschließlich auf deinem Gerät und auf dem Server, den dein Arbeitgeber betreibt oder beauftragt hat.
+
+## Wer ist verantwortlich?
+
+Anbieter der App:
+
+Andre Schmidt
+Potsdamer Straße 3
+59192 Bergkamen
 E-Mail: andre.schmidt.be@icloud.com
 
-## 2. Allgemeines
+Für die Dokumente auf dem Server (Tätigkeitsnachweise, Lohnabrechnungen) ist dein **Arbeitgeber** verantwortlich — er wählt und betreibt den Server und legt die Dokumente dort ab. Fragen zu diesen Inhalten und zu deinen Rechten daran (Auskunft, Berichtigung, Löschung nach DSGVO) richtest du an ihn.
 
-A.T. Post (im Folgenden „die App") ist eine iOS-Anwendung für persönliche Assistenzkräfte. Sie ermöglicht den Empfang, das digitale Unterschreiben und die Rückgabe von Tätigkeitsnachweisen und Lohnabrechnungen über einen vom Nutzer selbst konfigurierten WebDAV-Server.
+## Was die App macht
 
-Die App speichert keine personenbezogenen Daten auf Servern des Entwicklers. Alle Daten werden ausschließlich lokal auf dem Gerät des Nutzers und auf dem vom Nutzer konfigurierten WebDAV-Server (beispielsweise eine eigene Synology NAS oder eine Nextcloud-Instanz) abgelegt. Wahl und Betrieb dieses Servers liegen vollständig beim Nutzer.
+A.T. Postfach ist eine App für Mitarbeiter in der persönlichen Assistenz. Sie ruft Tätigkeitsnachweise und Lohnabrechnungen von einem WebDAV-Server ab, den der Arbeitgeber eingerichtet hat, ermöglicht das digitale Unterschreiben und überträgt die unterschriebene Version auf denselben Server zurück.
 
-## 3. Verarbeitete Daten
+## Welche Daten wo liegen
 
-### Lokal auf dem Gerät
+### Auf deinem Gerät (lokal)
 
-Die App speichert lokal die WebDAV-Serveradresse, den Benutzernamen sowie das Passwort. Das Passwort wird verschlüsselt im iOS-Schlüsselbund abgelegt. Zusätzlich kann der Nutzer eine optionale Geräte-PIN zum App-Schutz vergeben; diese wird ausschließlich als SHA-256-Hash gespeichert. Der Hash liegt bewusst in den App-eigenen UserDefaults und nicht im Schlüsselbund, damit eine App-Deinstallation den PIN-Schutz vollständig zurücksetzt. Außerdem speichert die App eine Liste der bereits gesehenen Dokumente (Dateiname und Zeitstempel), den Verbindungsstatus sowie weitere App-Konfigurationseinstellungen.
+- **Zugangsdaten zum Server:** Die Server-Adresse, der Benutzername und die Ordner-Pfade werden in den App-Einstellungen auf dem Gerät gespeichert. Das **Passwort** wird ausschließlich im iOS-Schlüsselbund (Keychain) abgelegt — dem vom Betriebssystem verschlüsselten Speicher für Geheimnisse. Es wird nie im Klartext in Einstellungsdateien geschrieben.
+- - **Einstellungs-PIN:** Der PIN, der die Server-Konfiguration schützt, wird nicht im Klartext gespeichert, sondern nur als kryptografischer Prüfwert (SHA-256-Hash).
+  - - **Diagnose-Protokoll:** Die App führt lokal ein technisches Protokoll der Server-Zugriffe (Zeitpunkt, Methode, Pfad, Status-Code). Passwörter stehen darin nie. Das Protokoll verlässt das Gerät nicht und kann in den Einstellungen eingesehen werden.
+    - - **Angezeigte Dokumente** werden zum Anzeigen auf das Gerät geladen.
+     
+      - ### Auf dem Server deines Arbeitgebers
+     
+      - - Tätigkeitsnachweise und Lohnabrechnungen, die dein Arbeitgeber dort ablegt.
+        - - Von dir unterschriebene Tätigkeitsnachweise (PDF mit deiner gezeichneten Unterschrift).
+          - - Von dir verfasste Beanstandungs-Notizen.
+           
+            - Welcher Server das ist, entscheidet allein dein Arbeitgeber (zum Beispiel eine eigene Synology-NAS, eine Nextcloud- oder ownCloud-Instanz oder ein anderer WebDAV-Speicher). Der Entwickler der App hat darauf keinen Zugriff.
+           
+            - ### Beim Entwickler
+           
+            - Nichts. Es existiert kein Server des Entwicklers, an den die App Daten senden könnte.
+           
+            - ## Datenübertragung
+           
+            - Die App kommuniziert ausschließlich mit dem vom Arbeitgeber konfigurierten Server und ausschließlich verschlüsselt über HTTPS. Unverschlüsselte Verbindungen (http) lehnt die App ab. Es findet keine Übertragung an andere Empfänger statt.
+           
+            - ## Kein Tracking, keine Analyse, keine Werbung
+           
+            - Die App enthält keine Tracking- oder Analyse-Werkzeuge, keine Werbe-Netzwerke und keine Software-Bausteine von Drittanbietern, die Daten erheben. Es werden keine Nutzungsstatistiken erhoben — auch nicht anonymisiert.
+           
+            - ## Hintergrund-Aktualisierung und Mitteilungen
+           
+            - Auf Wunsch prüft die App in Abständen im Hintergrund, ob neue Dokumente auf dem Server liegen, und zeigt dann eine lokale Mitteilung an. Dafür wird ausschließlich der konfigurierte Server kontaktiert. Push-Dienste des Entwicklers oder Dritter kommen nicht zum Einsatz; die Mitteilungen werden lokal auf dem Gerät erzeugt.
+           
+            - ## Löschen deiner Daten
+           
+            - - **„Abmelden und Passwort löschen"** (Einstellungen) entfernt das gespeicherte Passwort vom Gerät.
+              - - **„Konfiguration komplett entfernen"** (Einstellungen) löscht zusätzlich Server-Adresse, Benutzername, Ordner-Pfade, das Diagnose-Protokoll und den lokalen Bearbeitungsstand — etwa vor einem Gerätewechsel.
+                - - Das **Deinstallieren der App** entfernt die lokalen Daten der App vom Gerät.
+                  - - Für das Löschen von Dokumenten **auf dem Server** ist dein Arbeitgeber zuständig.
+                   
+                    - ## Berechtigungen der App
+                   
+                    - Die App fragt nur eine iOS-Berechtigung an: **Mitteilungen** (optional, nur wenn du Benachrichtigungen einschaltest). Kein Zugriff auf Kamera, Mikrofon, Standort, Kontakte oder Fotos.
+                   
+                    - ## Änderungen dieser Erklärung
+                   
+                    - Bei Funktionsänderungen der App wird diese Erklärung angepasst. Die jeweils aktuelle Fassung ist unter der in der App-Store-Beschreibung angegebenen Datenschutz-URL abrufbar.
+                   
+                    - ## Fragen
+                   
+                    - Fragen zur App und zu dieser Erklärung: andre.schmidt.be@icloud.com
+                    - Fragen zu den Dokumenten und deinen Beschäftigungsdaten: dein Arbeitgeber.# Datenschutzerklärung für die App „A.T. Postfach"
 
-### Auf dem WebDAV-Server des Nutzers
+Stand: Juli 2026
 
-Dort liegen die vom Arbeitgeber bereitgestellten Tätigkeitsnachweise und Lohnabrechnungen sowie die vom Nutzer unterschriebenen Tätigkeitsnachweise. Die App stellt keine Verbindung zu Servern des Entwicklers oder Dritter her, sondern ausschließlich zu Apple-System-Diensten und zum konfigurierten WebDAV-Server.
+## Kurzfassung
 
-## 4. Apple-Berechtigungen
+A.T. Postfach sammelt keine Daten. Der Entwickler der App erhält, speichert und sieht keinerlei Daten von dir. Es gibt kein Tracking, keine Werbung, keine Analyse-Dienste und keine Weitergabe an Dritte. Alle Inhalte liegen ausschließlich auf deinem Gerät und auf dem Server, den dein Arbeitgeber betreibt oder beauftragt hat.
 
-Die App fordert nur Berechtigungen an, die für den jeweiligen Funktionsumfang notwendig sind.
+## Wer ist verantwortlich?
 
-**Hintergrundaktualisierung (Background App Refresh):** prüft periodisch, ob neue Tätigkeitsnachweise oder Lohnabrechnungen auf dem WebDAV-Server bereitliegen, und löst gegebenenfalls eine lokale Benachrichtigung aus.
+Anbieter der App:
 
-**Mitteilungen (Local Notifications):** informieren über neu eingegangene Dokumente.
+Andre Schmidt
+Potsdamer Straße 3
+59192 Bergkamen
+E-Mail: andre.schmidt.be@icloud.com
 
-Es wird keine Telemetrie, keine Analyse-Software und kein Tracking eingesetzt.
+Für die Dokumente auf dem Server (Tätigkeitsnachweise, Lohnabrechnungen) ist dein **Arbeitgeber** verantwortlich — er wählt und betreibt den Server und legt die Dokumente dort ab. Fragen zu diesen Inhalten und zu deinen Rechten daran (Auskunft, Berichtigung, Löschung nach DSGVO) richtest du an ihn.
 
-## 5. TestFlight (während der Beta-Phase)
+## Was die App macht
 
-Wer die App über Apples TestFlight-Programm installiert, akzeptiert die Datenverarbeitung durch Apple im Rahmen von TestFlight. Dazu zählen unter anderem anonymisierte Absturzberichte und Nutzungsmetriken, die direkt an Apple gehen und dem Entwickler in App Store Connect angezeigt werden. Details regelt die Apple-Datenschutzerklärung.
+A.T. Postfach ist eine App für Mitarbeiter in der persönlichen Assistenz. Sie ruft Tätigkeitsnachweise und Lohnabrechnungen von einem WebDAV-Server ab, den der Arbeitgeber eingerichtet hat, ermöglicht das digitale Unterschreiben und überträgt die unterschriebene Version auf denselben Server zurück.
 
-## 6. Weitergabe an Dritte
+## Welche Daten wo liegen
 
-Es findet keine Weitergabe personenbezogener Daten an Dritte statt — weder durch den Entwickler noch durch die App. Daten, die der Nutzer auf seinem eigenen WebDAV-Server ablegt, unterliegen ausschließlich der Verfügungsgewalt des Nutzers.
+### Auf deinem Gerät (lokal)
 
-## 7. Rechte der Betroffenen
+- **Zugangsdaten zum Server:** Die Server-Adresse, der Benutzername und die Ordner-Pfade werden in den App-Einstellungen auf dem Gerät gespeichert. Das **Passwort** wird ausschließlich im iOS-Schlüsselbund (Keychain) abgelegt — dem vom Betriebssystem verschlüsselten Speicher für Geheimnisse. Es wird nie im Klartext in Einstellungsdateien geschrieben.
+- **Einstellungs-PIN:** Der PIN, der die Server-Konfiguration schützt, wird nicht im Klartext gespeichert, sondern nur als kryptografischer Prüfwert (SHA-256-Hash).
+- **Diagnose-Protokoll:** Die App führt lokal ein technisches Protokoll der Server-Zugriffe (Zeitpunkt, Methode, Pfad, Status-Code). Passwörter stehen darin nie. Das Protokoll verlässt das Gerät nicht und kann in den Einstellungen eingesehen werden.
+- **Angezeigte Dokumente** werden zum Anzeigen auf das Gerät geladen.
 
-Da der Entwickler keine personenbezogenen Daten verarbeitet, sind Auskunfts-, Lösch- und Berichtigungsansprüche gegenüber dem Entwickler gegenstandslos. Für Daten auf dem eigenen WebDAV-Server ist der Nutzer selbst Verantwortlicher im Sinne der DSGVO.
+### Auf dem Server deines Arbeitgebers
 
-## 8. Kontakt
+- Tätigkeitsnachweise und Lohnabrechnungen, die dein Arbeitgeber dort ablegt.
+- Von dir unterschriebene Tätigkeitsnachweise (PDF mit deiner gezeichneten Unterschrift).
+- Von dir verfasste Beanstandungs-Notizen.
 
-Bei Fragen zur Datenschutzerklärung oder zur App selbst: andre.schmidt.be@icloud.com
+Welcher Server das ist, entscheidet allein dein Arbeitgeber (zum Beispiel eine eigene Synology-NAS, eine Nextcloud- oder ownCloud-Instanz oder ein anderer WebDAV-Speicher). Der Entwickler der App hat darauf keinen Zugriff.
+
+### Beim Entwickler
+
+Nichts. Es existiert kein Server des Entwicklers, an den die App Daten senden könnte.
+
+## Datenübertragung
+
+Die App kommuniziert ausschließlich mit dem vom Arbeitgeber konfigurierten Server und ausschließlich verschlüsselt über HTTPS. Unverschlüsselte Verbindungen (http) lehnt die App ab. Es findet keine Übertragung an andere Empfänger statt.
+
+## Kein Tracking, keine Analyse, keine Werbung
+
+Die App enthält keine Tracking- oder Analyse-Werkzeuge, keine Werbe-Netzwerke und keine Software-Bausteine von Drittanbietern, die Daten erheben. Es werden keine Nutzungsstatistiken erhoben — auch nicht anonymisiert.
+
+## Hintergrund-Aktualisierung und Mitteilungen
+
+Auf Wunsch prüft die App in Abständen im Hintergrund, ob neue Dokumente auf dem Server liegen, und zeigt dann eine lokale Mitteilung an. Dafür wird ausschließlich der konfigurierte Server kontaktiert. Push-Dienste des Entwicklers oder Dritter kommen nicht zum Einsatz; die Mitteilungen werden lokal auf dem Gerät erzeugt.
+
+## Löschen deiner Daten
+
+- **„Abmelden und Passwort löschen"** (Einstellungen) entfernt das gespeicherte Passwort vom Gerät.
+- **„Konfiguration komplett entfernen"** (Einstellungen) löscht zusätzlich Server-Adresse, Benutzername, Ordner-Pfade, das Diagnose-Protokoll und den lokalen Bearbeitungsstand — etwa vor einem Gerätewechsel.
+- Das **Deinstallieren der App** entfernt die lokalen Daten der App vom Gerät.
+- Für das Löschen von Dokumenten **auf dem Server** ist dein Arbeitgeber zuständig.
+
+## Berechtigungen der App
+
+Die App fragt nur eine iOS-Berechtigung an: **Mitteilungen** (optional, nur wenn du Benachrichtigungen einschaltest). Kein Zugriff auf Kamera, Mikrofon, Standort, Kontakte oder Fotos.
+
+## Änderungen dieser Erklärung
+
+Bei Funktionsänderungen der App wird diese Erklärung angepasst. Die jeweils aktuelle Fassung ist unter der in der App-Store-Beschreibung angegebenen Datenschutz-URL abrufbar.
+
+## Fragen
+
+Fragen zur App und zu dieser Erklärung: andre.schmidt.be@icloud.com
+Fragen zu den Dokumenten und deinen Beschäftigungsdaten: dein Arbeitgeber.
