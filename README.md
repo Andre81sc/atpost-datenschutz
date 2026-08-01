@@ -27,7 +27,7 @@ A.T. Postfach ist eine App für Mitarbeiter in der persönlichen Assistenz. Sie 
 
 - **Zugangsdaten zum Server:** Die Server-Adresse, der Benutzername und die Ordner-Pfade werden in den App-Einstellungen auf dem Gerät gespeichert. Das **Passwort** wird ausschließlich im iOS-Schlüsselbund (Keychain) abgelegt — dem vom Betriebssystem verschlüsselten Speicher für Geheimnisse. Es wird nie im Klartext in Einstellungsdateien geschrieben.
 - **Einstellungs-PIN:** Der PIN, der die Server-Konfiguration schützt, wird nicht im Klartext gespeichert, sondern nur als kryptografischer Prüfwert (SHA-256-Hash).
-- **Diagnose-Protokoll:** Die App führt lokal ein technisches Protokoll der Server-Zugriffe (Zeitpunkt, Methode, Pfad, Status-Code). Passwörter stehen darin nie. Das Protokoll verlässt das Gerät nicht und kann in den Einstellungen eingesehen werden.
+- **Diagnose-Protokoll:** Die App führt lokal ein technisches Protokoll der Server-Zugriffe (Zeitpunkt, Methode, Pfad, Status-Code). Passwörter stehen darin nie. Das Protokoll verlässt das Gerät nicht.
 - **Angezeigte Dokumente** werden zum Anzeigen auf das Gerät geladen.
 
 ### Auf dem Server deines Arbeitgebers
@@ -73,3 +73,11 @@ Bei Funktionsänderungen der App wird diese Erklärung angepasst. Die jeweils ak
 
 Fragen zur App und zu dieser Erklärung: andre.schmidt.be@icloud.com\
 Fragen zu den Dokumenten und deinen Beschäftigungsdaten: dein Arbeitgeber.
+
+## Support und Kontakt
+
+Fragen, Probleme oder Verbesserungswünsche zur App „A.T. Postfach":
+
+- **E-Mail:** andre.schmidt.be@icloud.com — Antwort in der Regel innerhalb weniger Tage, auf Deutsch.
+- **Eingebaute Hilfe:** Die App enthält unter Einstellungen → „Hilfe & Anleitung" eine ausführliche Anleitung für Mitarbeiter und Arbeitgeber, inklusive Einrichtung und häufiger Fragen.
+- Bitte bei Fehlerberichten kurz beschreiben, was zuletzt getan wurde und welche Meldung die App angezeigt hat. Keine Passwörter oder persönlichen Dokumente mitschicken.
